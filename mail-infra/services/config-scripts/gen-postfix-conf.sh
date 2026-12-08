@@ -87,6 +87,10 @@ smtp_tls_loglevel = 1
 smtpd_recipient_restrictions = permit_sasl_authenticated, check_recipient_access hash:/etc/postfix/recipient_access, reject
 
 smtpd_relay_restrictions = permit_mynetworks permit_sasl_authenticated defer_unauth_destination
+
+# Bind MAIL FROM to the raven-approved SASL login; \$\$ escapes Postfix macros.
+smtpd_sender_login_maps = regexp:{ {/^(.+)\$\$/ \$\${1}} }
+smtpd_sender_restrictions = reject_authenticated_sender_login_mismatch
 myhostname = ${MAIL_HOSTNAME}
 alias_maps = hash:/etc/aliases
 alias_database = hash:/etc/aliases
