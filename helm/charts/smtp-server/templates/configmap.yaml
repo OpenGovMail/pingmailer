@@ -72,6 +72,11 @@ data:
       {{- end }}
       reject
 
+    # Bind MAIL FROM to the raven-approved SASL login; $$ escapes Postfix macros.
+    smtpd_sender_login_maps = regexp:{ {/^(.+)$$/ $${1}} }
+    smtpd_sender_restrictions =
+      reject_authenticated_sender_login_mismatch
+
     # --- Rate limits ---
     smtpd_client_connection_rate_limit = {{ .Values.postfix.rateLimits.connectionPerClient }}
     smtpd_client_message_rate_limit    = {{ .Values.postfix.rateLimits.messagePerClient }}
